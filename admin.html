@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaLotes | Administrador</title>
+  <meta name="description" content="Panel de administración para gestionar lotes en venta y alquiler." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="admin">
+  <div class="admin-shell">
+    <aside class="sidebar">
+      <div class="brand admin-brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <strong>NovaLotes</strong>
+          <span>Panel administrador</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html">Ver sitio público</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#formulario">Nuevo lote</a>
+        <a href="#listado">Listado</a>
+      </nav>
+      <div class="sidebar-note">
+        <p>Todo se guarda en el navegador con <code>localStorage</code>.</p>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <section class="admin-header" id="dashboard">
+        <div>
+          <p class="eyebrow">Administración</p>
+          <h1>Gestiona lotes, imágenes y estados</h1>
+          <p>Agrega publicaciones, define si están en venta o alquiler, y controla la información visible para tus clientes.</p>
+        </div>
+        <div class="admin-actions">
+          <button class="btn secondary" id="exportBtn" type="button">Exportar JSON</button>
+          <button class="btn secondary" id="seedBtn" type="button">Restaurar demo</button>
+          <button class="btn danger" id="clearBtn" type="button">Borrar todo</button>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span>Total lotes</span>
+          <strong id="adminTotalLots">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>En venta</span>
+          <strong id="adminSaleLots">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>En alquiler</span>
+          <strong id="adminRentLots">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Publicados</span>
+          <strong id="adminActiveLots">0</strong>
+        </article>
+      </section>
+
+      <section class="admin-layout" id="formulario">
+        <form id="lotForm" class="form-card">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Formulario</p>
+              <h2 id="formTitle">Crear lote</h2>
+            </div>
+          </div>
+          <input type="hidden" id="lotId" />
+          <div class="form-grid">
+            <label>
+              Título
+              <input id="title" type="text" placeholder="Lote campestre San José" required />
+            </label>
+            <label>
+              Tipo
+              <select id="type" required>
+                <option value="lote">Lote</option>
+                <option value="casa">Casa</option>
+                <option value="finca">Finca</option>
+                <option value="local">Local</option>
+              </select>
+            </label>
+            <label>
+              Estado
+              <select id="status" required>
+                <option value="sale">Venta</option>
+                <option value="rent">Alquiler</option>
+              </select>
+            </label>
+            <label>
+              Precio
+              <input id="price" type="number" min="0" step="1000" placeholder="320000000" required />
+            </label>
+            <label>
+              Área m²
+              <input id="area" type="number" min="0" step="1" placeholder="540" required />
+            </label>
+            <label>
+              Ciudad
+              <input id="city" type="text" placeholder="Rionegro" required />
+            </label>
+            <label>
+              Dirección / sector
+              <input id="address" type="text" placeholder="Vereda Llanogrande" required />
+            </label>
+            <label>
+              Imagen
+              <input id="image" type="url" placeholder="https://..." required />
+            </label>
+            <label>
+              Habitaciones
+              <input id="rooms" type="number" min="0" step="1" value="0" />
+            </label>
+            <label>
+              Baños
+              <input id="baths" type="number" min="0" step="1" value="0" />
+            </label>
+            <label class="full">
+              Descripción
+              <textarea id="description" rows="5" placeholder="Describe el lote, servicios y beneficios" required></textarea>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <label><input id="featured" type="checkbox" /> Destacado</label>
+            <label><input id="published" type="checkbox" checked /> Publicado</label>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="submitBtn">Guardar lote</button>
+            <button class="btn secondary" type="button" id="cancelEditBtn">Cancelar edición</button>
+          </div>
+        </form>
+
+        <section class="list-card" id="listado">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Listado</p>
+              <h2>Lotes registrados</h2>
+            </div>
+            <div class="view-controls">
+              <select id="adminStatusFilter">
+                <option value="all">Todos</option>
+                <option value="sale">Venta</option>
+                <option value="rent">Alquiler</option>
+              </select>
+              <input id="adminSearch" type="search" placeholder="Buscar lote o ciudad" />
+            </div>
+          </div>
+          <div id="adminList" class="admin-list"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

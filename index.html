@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaLotes | Inmobiliaria</title>
+  <meta name="description" content="Catálogo de lotes en venta y alquiler con panel de administración para gestionar publicaciones." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="public">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">N</div>
+      <div>
+        <strong>NovaLotes</strong>
+        <span>Inmobiliaria inteligente</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#lotes">Lotes</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#contacto">Contacto</a>
+      <a class="nav-admin" href="admin.html">Administrador</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Compra, arrienda y administra tus lotes</p>
+        <h1>Encuentra lotes en venta o alquiler con una experiencia clara y moderna.</h1>
+        <p class="hero-text">Explora el catálogo, filtra por ubicación y estado, revisa imágenes, y administra todo desde un panel sencillo y responsive.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#lotes">Ver lotes</a>
+          <a class="btn secondary" href="admin.html">Ir al administrador</a>
+        </div>
+        <div class="hero-stats">
+          <article>
+            <strong id="totalLots">0</strong>
+            <span>Publicaciones</span>
+          </article>
+          <article>
+            <strong id="saleLots">0</strong>
+            <span>En venta</span>
+          </article>
+          <article>
+            <strong id="rentLots">0</strong>
+            <span>En alquiler</span>
+          </article>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-card feature-card">
+          <span class="badge badge-sale">Venta destacada</span>
+          <h3>Lote campestre premium</h3>
+          <p>Excelente ubicación, acceso pavimentado y servicios cercanos.</p>
+          <div class="price">$320.000.000</div>
+        </div>
+        <div class="mini-grid">
+          <article class="mini-card">
+            <span>Área</span>
+            <strong>540 m²</strong>
+          </article>
+          <article class="mini-card">
+            <span>Estado</span>
+            <strong>Disponible</strong>
+          </article>
+          <article class="mini-card">
+            <span>Ubicación</span>
+            <strong>Rionegro</strong>
+          </article>
+          <article class="mini-card">
+            <span>Soporte</span>
+            <strong>24/7</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="section-heading">
+        <p class="eyebrow">Servicios</p>
+        <h2>Todo lo que necesitas para operar una inmobiliaria de lotes</h2>
+      </div>
+      <div class="services-grid">
+        <article class="service-card">
+          <h3>Publicación de lotes</h3>
+          <p>Agrega imágenes, precio, descripción, ubicación y estado de venta o alquiler.</p>
+        </article>
+        <article class="service-card">
+          <h3>Gestión administrativa</h3>
+          <p>Panel para crear, editar, destacar y eliminar publicaciones de forma rápida.</p>
+        </article>
+        <article class="service-card">
+          <h3>Vista responsive</h3>
+          <p>Se adapta a celular, tablet y escritorio para que tus clientes naveguen sin problema.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="lotes">
+      <div class="section-heading with-actions">
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h2>Explora los lotes disponibles</h2>
+        </div>
+        <div class="view-controls">
+          <select id="statusFilter">
+            <option value="all">Todos</option>
+            <option value="sale">Venta</option>
+            <option value="rent">Alquiler</option>
+          </select>
+          <select id="typeFilter">
+            <option value="all">Todos los tipos</option>
+            <option value="lote">Lote</option>
+            <option value="casa">Casa</option>
+            <option value="finca">Finca</option>
+            <option value="local">Local</option>
+          </select>
+          <input id="searchInput" type="search" placeholder="Buscar por nombre o ciudad" />
+        </div>
+      </div>
+      <div id="lotsGrid" class="lots-grid"></div>
+      <p id="emptyState" class="empty-state hidden">No hay lotes que coincidan con tu búsqueda.</p>
+    </section>
+
+    <section class="section contact-section" id="contacto">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2>¿Quieres publicar más lotes o recibir asesoría?</h2>
+        <p>Usa el panel de administración para mantener actualizado tu portafolio y mostrar información clara a tus clientes.</p>
+      </div>
+      <form class="contact-card">
+        <label>
+          Nombre
+          <input type="text" placeholder="Tu nombre" />
+        </label>
+        <label>
+          Correo
+          <input type="email" placeholder="correo@ejemplo.com" />
+        </label>
+        <label>
+          Mensaje
+          <textarea rows="4" placeholder="Cuéntanos qué necesitas"></textarea>
+        </label>
+        <button class="btn primary" type="button">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>NovaLotes Inmobiliaria. Catálogo demo totalmente editable desde el administrador.</p>
+  </footer>
+
+  <dialog id="lotDialog" class="lot-dialog">
+    <button class="dialog-close" type="button" aria-label="Cerrar">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
